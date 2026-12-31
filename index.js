@@ -15,18 +15,26 @@
  * @param {object} config - Configurations for template interpolation with defaults.
  * @returns {string} - The processed template string.
  */
-const processTemplate = (template, values, config = settings()) => {
-  const { openingBracket, closingBracket, trim } = config;
+const processTemplate = (template, values, config = {}) => {
+  const {
+    openingbracket, closingbracket,
+    openingBracket = openingbracket,
+    closingBracket = closingbracket,
+    trim
+  } = { ...settings(), ...config };
   const flattenedValues = flattenObj(values);
 
   if (typeof flattenedValues !== 'object' || Array.isArray(flattenedValues)) {
     return template;
   }
 
+  const space = trim ? '\\s*' : '';
+  const start = escapeRegExp(openingBracket) + space;
+  const end = space + escapeRegExp(closingBracket);
+
   return Object.entries(flattenedValues).reduce((acc, [key, value]) => {
-    const pattern = trim ? `${escapeRegExp(openingBracket)}\\s*${key}\\s*${escapeRegExp(closingBracket)}` : `${escapeRegExp(openingBracket)}${key}${escapeRegExp(closingBracket)}`;
-    const regex = new RegExp(pattern, "gm");
-    return acc.replace(regex, value);
+    const regex = new RegExp(start + escapeRegExp(key) + end, 'g');
+    return acc.replace(regex, typeof value === 'string' ? () => value : value);
   }, template);
 };
 

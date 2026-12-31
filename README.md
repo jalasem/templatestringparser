@@ -130,6 +130,9 @@ var config = {
 console.log(tsp(template, strObj, config)) // Hello Dave, Welcome to my World!
 ```
 
+## Testing
+Run `npm test` with Node.js 18 or later. No test dependencies are needed.
+
 ## Contributing
 - Fork, improve, make pull request
 - raise issues for suggestions, things to fix and avenues for improvement
